@@ -1,0 +1,18 @@
+# Dependencies
+backend/node_modules/
+
+# Environment secrets - never commit real .env
+backend/.env
+
+# Database files (auto-generated, don't commit data)
+backend/students.db
+backend/students.db-shm
+backend/students.db-wal
+
+# Logs
+backend/server.log
+*.log
+
+# OS / editor junk
+.DS_Store
+.vscode/

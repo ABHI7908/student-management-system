@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Student - Student Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="navbar">
+    <div><strong>SMS</strong> &nbsp; | &nbsp; <span id="welcome"></span></div>
+    <div>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="students.html">View Students</a>
+      <a href="add-student.html">Add Student</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+
+  <div class="container" id="editStudentPage">
+    <h2>Edit Student</h2>
+    <p id="msg" class="error"></p>
+
+    <div class="form-box">
+      <div class="form-row">
+        <div>
+          <label>Student ID</label>
+          <input type="text" id="student_code" disabled>
+        </div>
+        <div>
+          <label>Name</label>
+          <input type="text" id="full_name" disabled>
+        </div>
+      </div>
+
+      <label>Phone Number (editable)</label>
+      <input type="text" id="phone">
+
+      <label>Address (editable)</label>
+      <input type="text" id="address">
+
+      <div class="form-row">
+        <div>
+          <label>Course (editable)</label>
+          <input type="text" id="course">
+        </div>
+        <div>
+          <label>Year (editable)</label>
+          <select id="year">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </div>
+      </div>
+
+      <label>Status (editable)</label>
+      <select id="status">
+        <option value="Active">Active</option>
+        <option value="Inactive">Inactive</option>
+      </select>
+
+      <br><br>
+      <button onclick="updateStudent()">Save Changes</button>
+      <a href="students.html" class="btn btn-secondary">Cancel</a>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
