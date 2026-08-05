@@ -1,35 +1,31 @@
 // models/adminModel.js
 // -----------------------------------------------------------------------
-// DATA LAYER - Admin
+// DATA LAYER - Admin (MySQL version)
 // -----------------------------------------------------------------------
-// NOTE: your requested structure only listed studentModel.js. Login needs
-// somewhere to store/read admin credentials, so this file was added
-// following the exact same pattern (one model file per table).
-
 const db = require('../config/db');
 const bcrypt = require('bcryptjs');
 
-function init() {
-  db.exec(`
+async function init() {
+  await db.query(`
     CREATE TABLE IF NOT EXISTS admins (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      username TEXT UNIQUE NOT NULL,
-      password TEXT NOT NULL
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      username VARCHAR(50) UNIQUE NOT NULL,
+      password VARCHAR(255) NOT NULL
     )
   `);
 
-  // Seed a default admin only if none exists yet.
-  const existing = db.prepare('SELECT * FROM admins WHERE username = ?').get('admin');
-  if (!existing) {
+  const [rows] = await db.query('SELECT * FROM admins WHERE username = ?', ['admin']);
+  if (rows.length === 0) {
     const defaultPassword = process.env.DEFAULT_ADMIN_PASSWORD || 'admin123';
     const hashed = bcrypt.hashSync(defaultPassword, 10);
-    db.prepare('INSERT INTO admins (username, password) VALUES (?, ?)').run('admin', hashed);
+    await db.query('INSERT INTO admins (username, password) VALUES (?, ?)', ['admin', hashed]);
     console.log(`Seeded default admin -> username: admin | password: ${defaultPassword}`);
   }
 }
 
-function findByUsername(username) {
-  return db.prepare('SELECT * FROM admins WHERE username = ?').get(username);
+async function findByUsername(username) {
+  const [rows] = await db.query('SELECT * FROM admins WHERE username = ?', [username]);
+  return rows[0];
 }
 
 module.exports = { init, findByUsername };

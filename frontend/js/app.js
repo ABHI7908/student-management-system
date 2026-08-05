@@ -9,14 +9,14 @@
 // as a static site (S3 + CloudFront) later - no bundler needed.
 
 // Change this when deploying: point to your deployed backend URL.
-const API_BASE = window.API_BASE_OVERRIDE || 'http://localhost:5000/api';
+const BASE_URL = "http://localhost:5000/api";
 
 // ---- Generic API helper ------------------------------------------------
 async function apiRequest(path, method = 'GET', body = null) {
   const options = { method, headers: { 'Content-Type': 'application/json' } };
   if (body) options.body = JSON.stringify(body);
 
-  const response = await fetch(`${API_BASE}${path}`, options);
+  const response = await fetch(`${BASE_URL}${path}`, options);
   const data = await response.json();
 
   if (!response.ok) throw { status: response.status, ...data };

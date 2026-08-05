@@ -1,20 +1,18 @@
 // config/db.js
 // -----------------------------------------------------------------------
-// DATABASE CONNECTION (Data Layer entry point)
+// DATABASE CONNECTION (MySQL version)
 // -----------------------------------------------------------------------
-// Rule: only this file is allowed to know HOW we connect to the database.
-// Models import `db` from here - they never open their own connection.
-// This makes it a one-line change to move from SQLite -> MySQL/PostgreSQL
-// on AWS (e.g. RDS) later: swap the driver here, keep every model the same.
+require('dotenv').config();
+const mysql = require('mysql2/promise');
 
-const path = require('path');
-const Database = require('better-sqlite3');
+const pool = mysql.createPool({
+  host: process.env.DB_HOST || 'localhost',
+  port: process.env.DB_PORT || 3306,
+  user: process.env.DB_USER || 'root',
+  password: process.env.DB_PASSWORD || '',
+  database: process.env.DB_NAME || 'student_management_system',
+  waitForConnections: true,
+  connectionLimit: 10
+});
 
-// In production, set DB_PATH via environment variable (e.g. an EBS/EFS path
-// or a managed DB connection string once you move off SQLite).
-const DB_PATH = process.env.DB_PATH || path.join(__dirname, '..', 'students.db');
-
-const db = new Database(DB_PATH);
-db.pragma('journal_mode = WAL'); // safer concurrent writes
-
-module.exports = db;
+module.exports = pool;
