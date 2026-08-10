@@ -29,7 +29,7 @@ async function startServer() {
     await adminModel.init();
     await studentModel.init();
 
-    app.listen(PORT, "0.0.0.0", () => {
+    app.listen(PORT, "localhost", () => {
     console.log(`Server running on port ${PORT}`);
     });
 }

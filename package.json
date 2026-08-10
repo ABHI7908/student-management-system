@@ -1,4 +1,10 @@
 {
+  "scripts": {
+    "backend:start": "cd backend && npm start",
+    "backend:dev": "cd backend && npm run dev",
+    "start": "npm run backend:start",
+    "dev": "npm run backend:dev"
+  },
   "dependencies": {
     "mysql": "^2.18.1",
     "mysql2": "^3.23.1",
