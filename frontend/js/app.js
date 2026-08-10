@@ -8,10 +8,12 @@
 // matching init function. Keeping one file makes it trivial to deploy
 // as a static site (S3 + CloudFront) later - no bundler needed.
 
-// Choose backend base URL: localhost for local dev, relative `/api` when deployed
-const BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
-  ? 'http://localhost:5000/api'
-  : '/api';
+// Choose backend base URL: allow override by window.API_BASE_URL or meta tag.
+const apiMeta = document.querySelector('meta[name="api-base-url"]')?.content;
+const BASE_URL = window.API_BASE_URL || apiMeta ||
+  ((window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000/api'
+    : '/api');
 
 // ---- Generic API helper ------------------------------------------------
 async function apiRequest(path, method = 'GET', body = null) {

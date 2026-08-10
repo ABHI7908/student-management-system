@@ -45,7 +45,9 @@ npm install
 npm start
 ```
 
-Open `frontend/index.html` in your browser (backend must be running).
+Open `http://localhost:5000/` in your browser after the backend is running.
+
+Do not open `127.0.0.1:5500` or the file directly from `frontend/index.html`; the app must be served by the backend.
 
 Login: `admin` / `admin123` (from `.env` → `DEFAULT_ADMIN_PASSWORD`).
 
