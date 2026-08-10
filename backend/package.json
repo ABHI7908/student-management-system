@@ -5,7 +5,8 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "migrate": "node migrate_sqlite_to_mysql.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
@@ -14,7 +15,7 @@
     "dotenv": "^16.4.5",
     "express": "^5.2.1",
     "mysql": "^2.18.1",
-    "mysql2": "^3.23.1",
+    "mysql2": "^3.23.2",
     "node-gyp": "^13.0.1",
     "rebuild": "^0.1.2"
   }

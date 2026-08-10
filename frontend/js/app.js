@@ -8,19 +8,31 @@
 // matching init function. Keeping one file makes it trivial to deploy
 // as a static site (S3 + CloudFront) later - no bundler needed.
 
-// Change this when deploying: point to your deployed backend URL.
-const BASE_URL = "http://localhost:5000/api";
+// Choose backend base URL: localhost for local dev, relative `/api` when deployed
+const BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ? 'http://localhost:5000/api'
+  : '/api';
 
 // ---- Generic API helper ------------------------------------------------
 async function apiRequest(path, method = 'GET', body = null) {
   const options = { method, headers: { 'Content-Type': 'application/json' } };
   if (body) options.body = JSON.stringify(body);
 
-  const response = await fetch(`${BASE_URL}${path}`, options);
-  const data = await response.json();
+  try {
+    const response = await fetch(`${BASE_URL}${path}`, options);
+    let data = null;
+    try { data = await response.json(); } catch (e) { /* non-json response */ }
 
-  if (!response.ok) throw { status: response.status, ...data };
-  return data;
+    if (!response.ok) {
+      const err = (data && data.error) ? data : { error: response.statusText || 'Request failed' };
+      throw { status: response.status, ...err };
+    }
+    return data;
+  } catch (err) {
+    console.error('apiRequest error', err);
+    if (err instanceof Error) throw { error: err.message };
+    throw err;
+  }
 }
 
 // ---- Simple session helpers ---------------------------------------------
@@ -39,21 +51,29 @@ function showWelcome() {
 // ---- Page: index.html (Login) -------------------------------------------
 function initLoginPage() {
   const passwordInput = document.getElementById('password');
-  passwordInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') handleLogin(); });
 
   window.handleLogin = async function () {
     const username = document.getElementById('username').value;
     const password = document.getElementById('password').value;
     const msg = document.getElementById('msg');
-    msg.textContent = '';
+    msg.textContent = 'Logging in...';
+    console.log('Attempt login', { username });
     try {
       const result = await apiRequest('/login', 'POST', { username, password });
       sessionStorage.setItem('username', result.username);
       window.location.href = 'dashboard.html';
     } catch (err) {
-      msg.textContent = err.error || 'Login failed. Please try again.';
+      console.error('Login error', err);
+      msg.textContent = (err && err.error) ? err.error : 'Login failed. Please try again.';
     }
   };
+
+  if (passwordInput) {
+    passwordInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') window.handleLogin(); });
+  }
+
+  const loginBtn = document.getElementById('loginBtn');
+  if (loginBtn) loginBtn.addEventListener('click', window.handleLogin);
 }
 
 // ---- Page: dashboard.html -------------------------------------------------
